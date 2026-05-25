@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Método Punto Fijo</title>
+</head>
+
+<body>
+    <div class="consola">
+        <div class="pantalla" id="pantalla">
+            C:\Users\Rodri>...Esperando orden
+            <br><br>
+            <button onclick="ejecutarPuntoFijo()">
+                Ejecutar método de punto fijo
+            </button>
+        </div>
+    </div>
+
+    <script>
+        function ejecutarPuntoFijo() {
+
+            let x0 = 0.5; // valor inicial
+            let tolerancia = 0.0001;
+            let limite = 10;
+
+            let logs = "Iniciando método de aproximaciones sucesivas...<br>";
+
+            // Función g(x) = cos(x)
+            function g(x) {
+                return Math.cos(x);
+            }
+
+            let convergio = false;
+
+            for (let i = 1; i <= limite; i++) {
+
+                let x1 = g(x0);
+
+                logs += "Iteración " + i + ": x = " + x1.toFixed(6) + "<br>";
+
+                if (Math.abs(x1 - x0) < tolerancia) {
+                    logs += "✔ Punto fijo encontrado<br>";
+                    logs += "Resultado: " + x1.toFixed(6) + "<br>";
+                    convergio = true;
+                    break;
+                }
+
+                x0 = x1;
+            }
+
+            if (!convergio) {
+                logs += "⚠ No se alcanzó la convergencia<br>";
+            }
+
+            document.getElementById('pantalla').innerHTML = logs;
+        }
+    </script>
+
+</body>
+
+</html>

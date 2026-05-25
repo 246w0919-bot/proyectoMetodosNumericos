@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Euler por Clic</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        #cancha {width: 100%; height: 200px; background: #f0f0f0; position: relative; border: 2px solid #ccc; border-radius: 10px; }
+        #pelota { width: 30px; height: 30px; background: red; border-radius: 50%; position: absolute; top: 85px; left: 0; transition: 0.2s; }
+    </style>
+</head>
+<body class="container py-5 text-center">
+
+    <h3>Método de un paso: Control Manual</h3>
+    <p>Cada clic representa un avance hacia un estado nuevo</p>
+
+    <div id="cancha" class="mb-4 shadow-sm">
+        <div id="pelota" id="pelota"></div>
+    </div>
+
+    <button class="btn btn-primary btn-lg" onclick="darPaso()">Dar un paso (Click)</button>
+    
+    <div class="mt-3">
+        Posicion actual: <strong id="posText">0</strong> px
+    </div>
+
+    <script>
+        let x = 0; // Identificacion del Estado Inicial
+        let paso = 20; // Identificacion del Estado Inicial
+        
+        //  ¿Cual es el valor inicial de la posicion y que nombre de variable tiene?
+        //  El valor inicial es 0 y la variable se llama x.
+        
+
+        function darPaso() {
+            x = x + paso;  // Localizacion de la Logica de "Un Solo Paso"
+            document.getElementById("pelota").style.left = x + "px"; // Actualizacion de la Interfaz (Salida)  
+            document.getElementById("posText").innerText = x; // Actualizacion de la Interfaz (Salida)
+
+            //  ¿Por que es necesario actualizar la interfaz despues del calculo y no antes?
+            //  Porque primero se necesita obtener el nuevo valor de la posicion. 
+            // Si la interfaz se actualizara antes, mostraria informacion incorrecta o desactualizada. 
+            // Primero se calcula el nuevo estado y despues se muestra visualmente.
+
+
+
+            if (x > 1000) x = -paso; 
+        }
+    </script>
+</body>
+</html>

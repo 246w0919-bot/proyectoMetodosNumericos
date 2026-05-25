@@ -1,0 +1,54 @@
+ <!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejemplo While</title>
+</head>
+
+<body>
+    <div class="consola">
+        <div class="pantalla" id="pantalla">
+             C:\Users\Rodri>...Esperando orden
+            <button onclick="ejecutarCicloWhile()">
+                Conectar base de datos
+            </button>
+        </div>
+    </div>
+
+    <script>
+        function ejecutarCicloWhile() {
+
+            let estadoActual = "Desconectado";
+            let numeroIntentos = 0;
+            let Limite = 5;
+            let logs = "Iniciando conexión...<br>";
+
+            while (estadoActual == "Desconectado" && numeroIntentos < Limite) {
+
+                numeroIntentos++;
+                logs += "Intento de conexión número: " + numeroIntentos;
+
+                let numeroAleatorio = Math.floor(Math.random() * 10);
+
+                if (numeroAleatorio < 7) {
+                    estadoActual = "Conectado";
+                    logs += " - Conexión exitosa!<br>";
+                } else {
+                    logs += " - Conexión fallida<br>";
+                }
+            }
+
+            if (estadoActual === "Conectado") {
+                logs += "Base de datos lista";
+            } else {
+                logs += "Error: Tiempo de espera agotado";
+            }
+
+            document.getElementById('pantalla').innerHTML = logs;
+        }
+    </script>
+
+</body>
+
+</html>
